@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { speakText, stopSpeaking } from '../utils/speech';
+import { useLanguage } from './context/LanguageContext';
+import { speakText, stopSpeaking } from './utils/speech';
 
 export default function AudioSpeakerButton({ text, label = 'Listen', size = 'md', className = '' }) {
   const { language } = useLanguage();
