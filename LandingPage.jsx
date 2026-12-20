@@ -3,6 +3,18 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, AudioLines, Globe2, HeartPulse, Languages, MapPinned, ShieldCheck, Sparkles, Stethoscope, Users, Activity, Sun, Moon, Leaf, Search } from 'lucide-react';
 
 const ease = [0.22, 1, 0.36, 1];
+const topics = [
+  'General Health',
+  'Headache',
+  'Fever',
+  'Body Pain',
+  'Respiratory Health',
+  'Digestive Health',
+  'Skin Health',
+  'Mental Wellbeing',
+  'First Aid',
+  'Emergency Support'
+];
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.72, ease } } };
 
 function Reveal({ children, className = '', delay = 0 }) {
@@ -12,12 +24,39 @@ function Reveal({ children, className = '', delay = 0 }) {
 
 export default function LandingPage({ onExplore }) {
   const reduce = useReducedMotion();
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('arogyaa_theme');
+      return ['clinical', 'midnight', 'warm'].includes(saved) ? saved : 'clinical';
+    } catch {
+      return 'clinical';
+    }
+  });
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('General Health');
+  const [menuOpen, setMenuOpen] = useState(false);
   const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } };
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('arogyaa_theme', theme); } catch { /* Storage may be unavailable in private browsing. */ }
+  }, [theme]);
+
+  const filteredTopics = topics.filter(topic => topic.toLowerCase().includes(query.trim().toLowerCase()));
+
   return <div className="arogyaa-site">
-    <motion.header className="site-nav" initial={{ y: -28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease }}>
+    <motion.header className="site-nav" initial={reduce ? false : { y: -28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease }}>
       <a className="site-brand" href="#home" aria-label="Arogyaa home"><span className="brand-mark"><HeartPulse size={22}/></span><span>arogyaa<span className="brand-dot">.</span><small>CARE, MADE CLEAR</small></span></a>
-      <nav className="site-links" aria-label="Main navigation"><a href="#pillars">Why Arogyaa</a><a href="#how-it-works">How it works</a><a href="#impact">Who it's for</a></nav>
-      <div className="nav-tools"><div className="theme-switch" aria-label="Colour theme"><button aria-label="Clinical light" aria-pressed={theme==='clinical'} className={theme==='clinical'?'selected':''} onClick={()=>setTheme('clinical')}><Sun size={15}/></button><button aria-label="Midnight dark" aria-pressed={theme==='midnight'} className={theme==='midnight'?'selected':''} onClick={()=>setTheme('midnight')}><Moon size={15}/></button><button aria-label="Warm theme" aria-pressed={theme==='warm'} className={theme==='warm'?'selected':''} onClick={()=>setTheme('warm')}><Leaf size={15}/></button></div><button className="site-nav-cta" onClick={onExplore}>Explore the app <ArrowRight size={16}/></button></div>
+      <button className="mobile-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>{menuOpen ? 'Close' : 'Menu'}</button>
+      <nav className={`site-links ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation" onClick={() => setMenuOpen(false)}><a href="#categories">Explore healthcare</a><a href="#pillars">Why Arogyaa</a><a href="#how-it-works">How it works</a><a href="#impact">Who it's for</a></nav>
+      <div className="nav-tools">
+        <div className="theme-switch" role="group" aria-label="Colour theme">
+          <button type="button" aria-label="Clinical light theme" aria-pressed={theme==='clinical'} className={theme==='clinical'?'selected':''} onClick={()=>setTheme('clinical')}><Sun size={15}/></button>
+          <button type="button" aria-label="Midnight dark theme" aria-pressed={theme==='midnight'} className={theme==='midnight'?'selected':''} onClick={()=>setTheme('midnight')}><Moon size={15}/></button>
+          <button type="button" aria-label="Warm accessibility theme" aria-pressed={theme==='warm'} className={theme==='warm'?'selected':''} onClick={()=>setTheme('warm')}><Leaf size={15}/></button>
+        </div>
+        <button className="site-nav-cta" onClick={onExplore}>Explore the app <ArrowRight size={16}/></button>
+      </div>
     </motion.header>
 
     <section className="hero-section" id="home">
@@ -46,13 +85,27 @@ export default function LandingPage({ onExplore }) {
       <div className="hero-bottom"><span>LESS BARRIERS. MORE UNDERSTANDING.</span><span>SCROLL TO DISCOVER ↓</span></div>
     </section>
 
-    <section className="category-section section-wrap" id="categories"><Reveal><div className="section-kicker">EXPLORE HEALTH TOPICS</div><h2>Start with what matters <em>to you.</em></h2><p className="section-intro">Browse accessible health topics and choose a category to explore.</p></Reveal><div className="category-browser"><label className="category-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search health categories" aria-label="Search health categories"/></label><div className="category-tabs" role="tablist" aria-label="Healthcare categories">{topics.filter(t=>t.toLowerCase().includes(query.toLowerCase())).map(t=><button key={t} role="tab" aria-selected={category===t} className={category===t?'active':''} onClick={()=>setCategory(t)}>{t}</button>)}</div><motion.div className="category-preview" key={category} initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35,ease}} role="tabpanel"><span className="category-preview-icon"><HeartPulse size={25}/></span><div><span className="card-index">SELECTED HEALTH TOPIC</span><h3>{category}</h3><p>Explore clear, accessible information about {category.toLowerCase()}.</p></div><button className="category-open" onClick={onExplore}>Explore topic <ArrowRight size={16}/></button></motion.div></div></section>
+    <section className="category-section section-wrap" id="categories">
+      <Reveal><div className="section-kicker">EXPLORE HEALTH TOPICS</div><h2>Start with what matters <em>to you.</em></h2><p className="section-intro">Browse accessible health topics and choose a category to explore.</p></Reveal>
+      <div className="category-browser">
+        <label className="category-search"><Search size={17}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search health categories" aria-label="Search health categories"/></label>
+        <div className="category-tabs" role="tablist" aria-label="Healthcare categories">
+          {filteredTopics.map(topic=><button type="button" key={topic} role="tab" id={`topic-${topic.toLowerCase().replace(/[^a-z]+/g,'-')}`} aria-selected={category===topic} className={category===topic?'active':''} onClick={()=>setCategory(topic)}>{topic}</button>)}
+          {filteredTopics.length===0 && <p className="category-empty" role="status">No matching categories. Try another search.</p>}
+        </div>
+        <motion.div className="category-preview" key={category} initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35,ease}} role="tabpanel" aria-live="polite">
+          <span className="category-preview-icon"><HeartPulse size={25}/></span>
+          <div><span className="card-index">SELECTED HEALTH TOPIC</span><h3>{category}</h3><p>Explore clear, accessible information about {category.toLowerCase()}. This information is educational and is not a medical diagnosis.</p></div>
+          <button className="category-open" onClick={onExplore}>Explore topic <ArrowRight size={16}/></button>
+        </motion.div>
+      </div>
+    </section>
     <section className="trust-strip"><div><strong>6</strong><span>Indian languages targeted</span></div><i/><div><strong>Voice + Visual</strong><span>Two intuitive ways to explore</span></div><i/><div><strong>Access-first</strong><span>Designed for different abilities</span></div><i/><div><strong>Human-centred</strong><span>Clarity over complexity</span></div></section>
 
     <section className="pillars-section section-wrap" id="pillars">
       <Reveal><div className="section-kicker">THE AROGYAA APPROACH</div><h2>Health information should feel <em>within reach.</em></h2><p className="section-intro">Thoughtful tools that make the first step toward understanding your health a little easier.</p></Reveal>
       <div className="bento-grid">
-        <Reveal className="bento-card bento-voice"><div className="bento-copy"><span className="card-index">01 / SPEAK</span><h3>Let your voice lead.</h3><p>Describe how you feel naturally. Voice-first interaction helps reduce the pressure of typing or navigating complex forms.</p></div><div className="sound-visual"><div className="sound-circle"><AudioLines size={34}/></div>{[18,34,52,28,44,62,31,48,22,38,56,26,42].map((h,i)=><span key={i} style={{height:h}}/ )}</div></Reveal>
+        <Reveal className="bento-card bento-voice"><div className="bento-copy"><span className="card-index">01 / SPEAK</span><h3>Let your voice lead.</h3><p>Describe how you feel naturally. Voice-first interaction helps reduce the pressure of typing or navigating complex forms.</p></div><div className="sound-visual"><div className="sound-circle"><AudioLines size={34}/></div>{[18,34,52,28,44,62,31,48,22,38,56,26,42].map((height,index)=><span key={index} style={{height}}/>)}</div></Reveal>
         <Reveal className="bento-card bento-map" delay={0.08}><span className="card-index">02 / EXPLORE</span><div className="map-illustration"><div className="map-head"/><div className="map-body"/><span className="map-point point-a"/><span className="map-point point-b"/><span className="map-point point-c"/></div><h3>See it. Select it.</h3><p>Explore a visual body map and select an area to begin describing discomfort.</p></Reveal>
         <Reveal className="bento-card bento-language" delay={0.16}><span className="card-index">03 / UNDERSTAND</span><div className="language-orbit"><span>தமிழ்</span><span>हिन्दी</span><span>ಕನ್ನಡ</span><span>മലയാളം</span><span>తెలుగు</span><b>EN</b></div><h3>Your language matters.</h3><p>Designed with multilingual access in mind, including support for major Indian languages.</p></Reveal>
         <Reveal className="bento-card bento-help" delay={0.08}><span className="card-index">04 / CONNECT</span><div className="help-graphic"><span><Stethoscope size={27}/></span><span><Users size={24}/></span><span><HeartPulse size={26}/></span></div><h3>Make the next step clearer.</h3><p>Bring emergency access and community health support closer to the experience.</p></Reveal>
