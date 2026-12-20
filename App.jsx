@@ -11,6 +11,7 @@ import IlliterateAuthModal from './components/IlliterateAuthModal';
 import ConsultationHistory from './components/ConsultationHistory';
 import HealthWorkersList from './components/HealthWorkersList';
 import confetti from 'canvas-confetti';
+import LandingPage from './LandingPage';
 
 export default function App() {
   const { language, t, speak } = useLanguage();
@@ -104,6 +105,9 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <LandingPage onExplore={() => document.getElementById('app-experience')?.scrollIntoView({ behavior: 'smooth' })} />
+
+      <div id="app-experience" className="app-experience-anchor">
       {/* Top Accessible Navbar */}
       <Navbar
         onOpenAuth={() => setIsAuthModalOpen(true)}
@@ -202,6 +206,8 @@ export default function App() {
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
       />
+
+      </div>
 
       {/* Persistent Bottom Emergency Floater */}
       <div className="bottom-emergency-floater">
