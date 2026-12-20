@@ -1586,3 +1586,19 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 :root[data-theme="midnight"] .trust-strip{background:#102426}:root[data-theme="midnight"] .steps-section{background:#101e20}:root[data-theme="midnight"] .closing-inner{background:#102c2b}:root[data-theme="warm"] .trust-strip{background:#244a43}
 @media(max-width:800px){.nav-tools{gap:6px}.category-preview{align-items:flex-start;flex-wrap:wrap}.category-open{margin-left:70px}}@media(max-width:480px){.nav-tools{gap:5px}.theme-switch button{width:25px;height:25px}.category-browser{padding:13px}.category-preview{padding:15px}.category-open{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.arogyaa-site,.arogyaa-site *{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Theme tokens are shared by the landing page and the existing healthcare app. */
+:root{--bg:#f7f9f8;--card:#fff;--ink:#182c2a;--mute:#71817d;--brand:#123c3a;--brand-dark:#123c3a;--brand-light:#e8f4ef;--line:#e5ece8;--shadow-sm:0 2px 8px rgba(18,60,58,.05);--shadow-md:0 12px 30px rgba(18,60,58,.08);--shadow-lg:0 22px 55px rgba(18,60,58,.12)}
+:root[data-theme="midnight"]{--bg:#0b1517;--card:#142326;--ink:#f0f6f3;--mute:#9eafab;--brand:#75d6be;--brand-dark:#75d6be;--brand-light:#1c3835;--line:#263b3c;--shadow-sm:0 2px 8px rgba(0,0,0,.16);--shadow-md:0 12px 30px rgba(0,0,0,.22);--shadow-lg:0 22px 55px rgba(0,0,0,.3)}
+:root[data-theme="warm"]{--bg:#faf7f0;--card:#fff;--ink:#26352f;--mute:#7b817a;--brand:#244a43;--brand-dark:#244a43;--brand-light:#f1eee5;--line:#eae5da;--shadow-sm:0 2px 8px rgba(36,74,67,.05);--shadow-md:0 12px 30px rgba(36,74,67,.08);--shadow-lg:0 22px 55px rgba(36,74,67,.12)}
+body,.app-experience-anchor{background:var(--bg);color:var(--ink);transition:background .3s,color .3s}
+.app-experience-anchor .header-nav{background:color-mix(in srgb,var(--card) 88%,transparent);border-color:var(--line)}
+.app-experience-anchor .nav-container,.app-experience-anchor .tab-bar{border-color:var(--line)}
+.app-experience-anchor .voice-assistant-card,.app-experience-anchor .body-map-container,.app-experience-anchor .symptom-card-item,.app-experience-anchor .consultation-history-card{background:var(--card);color:var(--ink);border-color:var(--line)}
+.app-experience-anchor .section-heading,.app-experience-anchor .symptom-card-name,.app-experience-anchor .logo-title{color:var(--ink)}
+.app-experience-anchor .section-subheading,.app-experience-anchor .voice-instruction-sub{color:var(--mute)}
+.app-experience-anchor .search-input,.app-experience-anchor .lang-picker{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.mobile-menu-toggle{display:none}
+.category-empty{padding:12px;color:var(--a-muted);font-size:13px}
+@media(max-width:800px){.mobile-menu-toggle{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--a-border);border-radius:10px;background:var(--a-surface);color:var(--a-primary);padding:9px 12px;font:inherit;font-size:12px;font-weight:700}.site-nav{position:sticky;top:0;z-index:60}.site-links.is-open{display:flex;position:absolute;left:14px;right:14px;top:calc(100% - 2px);padding:15px;background:var(--a-surface);border:1px solid var(--a-border);border-radius:14px;box-shadow:0 18px 40px #0002;flex-direction:column;align-items:stretch;gap:0}.site-links.is-open a{padding:12px 8px;border-bottom:1px solid var(--a-border)}.site-links.is-open a:last-child{border-bottom:0}.nav-tools{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.arogyaa-site,.arogyaa-site *,.app-experience-anchor,.app-experience-anchor *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
