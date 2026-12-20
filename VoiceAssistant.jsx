@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { startListening } from '../utils/speech';
+import { useLanguage } from './context/LanguageContext';
+import { startListening } from './utils/speech';
 
 export default function VoiceAssistant({ onSearch, isSearching }) {
   const { language, t } = useLanguage();
