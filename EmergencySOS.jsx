@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { useAuth } from '../context/AuthContext';
+import { useLanguage } from './context/LanguageContext';
+import { useAuth } from './context/AuthContext';
 import AudioSpeakerButton from './AudioSpeakerButton';
 
 export default function EmergencySOS({ isOpen, onClose, queryText }) {
