@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { LANGUAGES, UI_TEXT } from '../utils/translations';
-import { speakText, stopSpeaking } from '../utils/speech';
+import { LANGUAGES, UI_TEXT } from './utils/translations';
+import { speakText, stopSpeaking } from './utils/speech';
 
 const LanguageContext = createContext();
 
