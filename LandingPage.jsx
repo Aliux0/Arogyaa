@@ -27,9 +27,9 @@ export default function LandingPage({ onExplore }) {
   const [theme, setTheme] = useState(() => {
     try {
       const saved = localStorage.getItem('arogyaa_theme');
-      return ['clinical', 'midnight', 'warm'].includes(saved) ? saved : 'clinical';
+      return ['clinical', 'midnight', 'warm'].includes(saved) ? saved : 'midnight';
     } catch {
-      return 'clinical';
+      return 'midnight';
     }
   });
   const [query, setQuery] = useState('');
