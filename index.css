@@ -1389,3 +1389,166 @@ body {
     padding: 10px 12px;
   }
 }
+
+
+/* Arogyaa motion system: smooth, lightweight and accessible */
+:root {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+  --motion-fast: 180ms;
+  --motion-medium: 360ms;
+  --motion-slow: 560ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overscroll-behavior-y: contain;
+}
+
+.main-viewport {
+  scroll-margin-top: 112px;
+}
+
+.header-nav {
+  transition: box-shadow var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.tab-bar {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-item {
+  position: relative;
+  isolation: isolate;
+  transition: color var(--motion-medium) var(--motion-ease),
+    background-color var(--motion-medium) var(--motion-ease),
+    border-color var(--motion-medium) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+.tab-item:active {
+  transform: scale(0.97);
+}
+
+.tab-active {
+  border-radius: 12px 12px 0 0;
+}
+
+.tab-pane {
+  transform-origin: 50% 12%;
+  will-change: opacity, transform;
+  animation: categoryEnter 520ms var(--motion-ease) both;
+}
+
+.fade-in {
+  animation: categoryEnter 520ms var(--motion-ease) both;
+}
+
+@keyframes categoryEnter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.992); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+.symptom-card-item {
+  animation: cardEnter 560ms var(--motion-ease) both;
+  transition: transform var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease),
+    border-color var(--motion-medium) var(--motion-ease);
+}
+
+.symptom-card-item:nth-child(2) { animation-delay: 45ms; }
+.symptom-card-item:nth-child(3) { animation-delay: 90ms; }
+.symptom-card-item:nth-child(4) { animation-delay: 135ms; }
+.symptom-card-item:nth-child(5) { animation-delay: 180ms; }
+.symptom-card-item:nth-child(6) { animation-delay: 225ms; }
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+button, a, select, .body-map-banner-teaser, .hotspot-circle {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled) {
+  transition: transform var(--motion-fast) var(--motion-ease),
+    filter var(--motion-fast) ease,
+    box-shadow var(--motion-medium) var(--motion-ease);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+.body-map-banner-teaser,
+.voice-assistant-card,
+.body-map-container,
+.symptom-card-item {
+  transition-timing-function: var(--motion-ease);
+}
+
+.bottom-emergency-floater {
+  transition: transform var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(15, 122, 92, 0.55);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .tab-pane, .fade-in, .symptom-card-item {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root { scroll-padding-top: 136px; }
+  .tab-bar {
+    justify-content: flex-start;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .tab-item {
+    flex: 0 0 auto;
+    min-width: max-content;
+    max-width: 78vw;
+    padding: 12px 14px;
+    white-space: nowrap;
+  }
+  .tab-item span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-pane, .fade-in {
+    animation-duration: 420ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .symptom-card-item:hover {
+    transform: translate3d(0, -5px, 0);
+  }
+  .body-map-banner-teaser:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}
