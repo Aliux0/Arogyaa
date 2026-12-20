@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from './context/LanguageContext';
 import AudioSpeakerButton from './AudioSpeakerButton';
 
 export default function VisualBodyMap({ onSelectBodyPart, onSelectCondition }) {
