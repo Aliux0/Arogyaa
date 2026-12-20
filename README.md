@@ -1,3 +1,17 @@
+<!-- LIVE DEMO: deployed through GitHub Actions / GitHub Pages -->
+<div align="center">
+
+# 🌐 [OPEN THE LIVE AROGYAA WEBSITE](https://aliux0.github.io/Arogyaa/)
+
+**Live demo for reviewers, developers and project evaluators**
+
+[![Deploy Arogyaa to GitHub Pages](https://github.com/Aliux0/Arogyaa/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Aliux0/Arogyaa/actions/workflows/deploy.yml)
+[![View source code](https://img.shields.io/badge/Explore-Source%20Code-181717?logo=github)](https://github.com/Aliux0/Arogyaa)
+
+</div>
+
+---
+
 <!-- AROGYAA | PROJECT README -->
 
 <div align="center">
