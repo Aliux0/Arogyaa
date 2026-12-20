@@ -1,6 +1,6 @@
 import React from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { useAuth } from '../context/AuthContext';
+import { useLanguage } from './context/LanguageContext';
+import { useAuth } from './context/AuthContext';
 import AudioSpeakerButton from './AudioSpeakerButton';
 
 export default function Navbar({ onOpenAuth, onOpenEmergency, onToggleHealthLog, activeTab, setActiveTab }) {
