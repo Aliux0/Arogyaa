@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, AudioLines, Globe2, HeartPulse, Languages, MapPinned, ShieldCheck, Sparkles, Stethoscope, Users, Activity } from 'lucide-react';
+import { ArrowDown, ArrowRight, AudioLines, Globe2, HeartPulse, Languages, MapPinned, ShieldCheck, Sparkles, Stethoscope, Users, Activity, Sun, Moon, Leaf, Search } from 'lucide-react';
 
 const ease = [0.22, 1, 0.36, 1];
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.72, ease } } };
@@ -17,7 +17,7 @@ export default function LandingPage({ onExplore }) {
     <motion.header className="site-nav" initial={{ y: -28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease }}>
       <a className="site-brand" href="#home" aria-label="Arogyaa home"><span className="brand-mark"><HeartPulse size={22}/></span><span>arogyaa<span className="brand-dot">.</span><small>CARE, MADE CLEAR</small></span></a>
       <nav className="site-links" aria-label="Main navigation"><a href="#pillars">Why Arogyaa</a><a href="#how-it-works">How it works</a><a href="#impact">Who it's for</a></nav>
-      <button className="site-nav-cta" onClick={onExplore}>Explore the app <ArrowRight size={16}/></button>
+      <div className="nav-tools"><div className="theme-switch" aria-label="Colour theme"><button aria-label="Clinical light" aria-pressed={theme==='clinical'} className={theme==='clinical'?'selected':''} onClick={()=>setTheme('clinical')}><Sun size={15}/></button><button aria-label="Midnight dark" aria-pressed={theme==='midnight'} className={theme==='midnight'?'selected':''} onClick={()=>setTheme('midnight')}><Moon size={15}/></button><button aria-label="Warm theme" aria-pressed={theme==='warm'} className={theme==='warm'?'selected':''} onClick={()=>setTheme('warm')}><Leaf size={15}/></button></div><button className="site-nav-cta" onClick={onExplore}>Explore the app <ArrowRight size={16}/></button></div>
     </motion.header>
 
     <section className="hero-section" id="home">
@@ -46,6 +46,7 @@ export default function LandingPage({ onExplore }) {
       <div className="hero-bottom"><span>LESS BARRIERS. MORE UNDERSTANDING.</span><span>SCROLL TO DISCOVER ↓</span></div>
     </section>
 
+    <section className="category-section section-wrap" id="categories"><Reveal><div className="section-kicker">EXPLORE HEALTH TOPICS</div><h2>Start with what matters <em>to you.</em></h2><p className="section-intro">Browse accessible health topics and choose a category to explore.</p></Reveal><div className="category-browser"><label className="category-search"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search health categories" aria-label="Search health categories"/></label><div className="category-tabs" role="tablist" aria-label="Healthcare categories">{topics.filter(t=>t.toLowerCase().includes(query.toLowerCase())).map(t=><button key={t} role="tab" aria-selected={category===t} className={category===t?'active':''} onClick={()=>setCategory(t)}>{t}</button>)}</div><motion.div className="category-preview" key={category} initial={reduce?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.35,ease}} role="tabpanel"><span className="category-preview-icon"><HeartPulse size={25}/></span><div><span className="card-index">SELECTED HEALTH TOPIC</span><h3>{category}</h3><p>Explore clear, accessible information about {category.toLowerCase()}.</p></div><button className="category-open" onClick={onExplore}>Explore topic <ArrowRight size={16}/></button></motion.div></div></section>
     <section className="trust-strip"><div><strong>6</strong><span>Indian languages targeted</span></div><i/><div><strong>Voice + Visual</strong><span>Two intuitive ways to explore</span></div><i/><div><strong>Access-first</strong><span>Designed for different abilities</span></div><i/><div><strong>Human-centred</strong><span>Clarity over complexity</span></div></section>
 
     <section className="pillars-section section-wrap" id="pillars">
