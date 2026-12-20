@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { useLanguage } from '../context/LanguageContext';
-import { useAuth } from '../context/AuthContext';
+import { useLanguage } from './context/LanguageContext';
+import { useAuth } from './context/AuthContext';
 import AudioSpeakerButton from './AudioSpeakerButton';
 
 export default function TriageModal({ triageResult, onClose, onOpenEmergency, onGoToWorkers }) {
